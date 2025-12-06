@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>{{ post.title }}</h2>
+<p><small>{{ post.category }} | {{ post.created_at }}</small></p>
+
+<p>{{ post.content }}</p>
+
+{% if user == post.author or user.is_staff %}
+<a href="{% url 'post_edit' post.slug %}" class="btn btn-warning">Edit</a>
+
+<form method="POST" action="{% url 'post_delete' post.slug %}">
+    {% csrf_token %}
+    <button class="btn btn-danger">Delete</button>
+</form>
+{% endif %}
+
+<hr>
+
+<h4>Comments</h4>
+
+{% for c in comments %}
+<p><b>{{ c.user }}</b>: {{ c.text }}</p>
+{% empty %}
+No comments yet.
+{% endfor %}
+
+{% if user.is_authenticated %}
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Send</button>
+</form>
+{% endif %}
+
+{% if user.is_staff %}
+<hr>
+<h5>Pending Approval</h5>
+
+{% for c in post.comments.all %}
+{% if not c.approved %}
+<p>
+{{ c.text }}
+<a href="{% url 'approve_comment' c.id %}" class="btn btn-success btn-sm">Approve</a>
+<a href="{% url 'delete_comment' c.id %}" class="btn btn-danger btn-sm">Delete</a>
+</p>
+{% endif %}
+{% endfor %}
+{% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title mb-0">User Profile</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-user-circle fa-5x text-primary mb-3"></i>
+                        <h4>{{ user.username }}</h4>
+                        <p class="text-muted">Member since {{ user.date_joined|date:"F Y" }}</p>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <strong>Username:</strong>
+                                <p class="mb-0">{{ user.username }}</p>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <strong>Email:</strong>
+                                <p class="mb-0">{{ user.email|default:"Not provided" }}</p>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <strong>First Name:</strong>
+                                <p class="mb-0">{{ user.first_name|default:"Not provided" }}</p>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <strong>Last Name:</strong>
+                                <p class="mb-0">{{ user.last_name|default:"Not provided" }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if perms.blog.add_post %}
+            <div class="card mt-4">
+                <div class="card-body text-center">
+                    <h5>Author Statistics</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <h4 class="text-primary">{{ user.posts.count }}</h4>
+                            <p class="text-muted mb-0">Posts</p>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-primary">{{ user.comments.count }}</h4>
+                            <p class="text-muted mb-0">Comments</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

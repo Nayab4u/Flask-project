@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Category: {{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Posts in "{{ category.name }}"</h1>
+        
+        {% if posts %}
+            {% for post in posts %}
+                <div class="card post-card mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title">
+                            <a href="{% url 'post_detail' post.slug %}" class="text-decoration-none text-dark">
+                                {{ post.title }}
+                            </a>
+                        </h3>
+                        <p class="text-muted">
+                            By {{ post.author.username }} | {{ post.created_at|date:"F d, Y" }}
+                        </p>
+                        <p class="card-text">
+                            {{ post.content|truncatewords:30 }}
+                        </p>
+                        <a href="{% url 'post_detail' post.slug %}" class="btn btn-primary">Read More</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                <h4>No posts in this category</h4>
+                <p>There are no published posts in this category yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

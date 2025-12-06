@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+{% if user.is_staff %}
+<a href="{% url 'category_create' %}" class="btn btn-dark">+ Add Category</a>
+{% endif %}
+
+{% if user.is_authenticated %}
+<a href="{% url 'post_create' %}" class="btn btn-primary">+ New Post</a>
+{% endif %}
+
+{% if form %}
+<div class="card p-3 mt-3">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Save</button>
+    </form>
+</div>
+{% endif %}
+
+<hr>
+
+{% for post in posts %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h4>{{ post.title }}</h4>
+        <small>{{ post.category }} | {{ post.created_at }}</small>
+        <p>{{ post.content|truncatewords:20 }}</p>
+
+        <a href="{% url 'post_detail' post.slug %}" class="btn btn-info btn-sm">Read</a>
+
+        {% if user == post.author or user.is_staff %}
+        <a href="{% url 'post_edit' post.slug %}" class="btn btn-warning btn-sm">Edit</a>
+        {% endif %}
+    </div>
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

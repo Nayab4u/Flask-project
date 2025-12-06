@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Moderate Comments{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Moderate Comments</h1>
+        
+        {% if comments %}
+            {% for comment in comments %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title">{{ comment.user.username }}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">
+                                    on <a href="{% url 'post_detail' comment.post.slug %}">{{ comment.post.title }}</a>
+                                </h6>
+                            </div>
+                            <small class="text-muted">{{ comment.created_at|timesince }} ago</small>
+                        </div>
+                        
+                        <p class="card-text">{{ comment.content }}</p>
+                        
+                        <div class="d-flex gap-2">
+                            {% if not comment.is_approved %}
+                                <form method="post">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                                    <button type="submit" name="action" value="approve" class="btn btn-success btn-sm">Approve</button>
+                                </form>
+                            {% endif %}
+                            <form method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                                <button type="submit" name="action" value="delete" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-success">
+                <h4>No comments to moderate</h4>
+                <p>All comments are moderated and approved.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
